@@ -21,6 +21,12 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(text)
     os.chmod(OUTPUT_PATH, 0o644)
+    # Read back what was written so a truncated or mistyped write fails
+    # loudly here instead of silently reaching the judge.
+    written = open(OUTPUT_PATH, encoding="utf-8").read()
+    if written != text:
+        raise ValueError("written entry does not match the excuse")
+    print(f"Wrote {len(written)}-character entry to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
